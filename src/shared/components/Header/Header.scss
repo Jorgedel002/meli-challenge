@@ -1,0 +1,97 @@
+@use '../../../styles/globals' as *;
+
+.header {
+  background-color: $ml-yellow;
+  padding: $spacing-md 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  &__content {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+  }
+
+  &__logo {
+    cursor: pointer;
+    flex-shrink: 0;
+    
+    &-img {
+      height: 40px;
+      width: auto;
+      border-radius: 4px;
+    }
+  }
+
+  &__search {
+    flex: 1;
+    max-width: 600px;
+    display: flex;
+    background-color: $ml-white;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+
+    &-input {
+      flex: 1;
+      padding: $spacing-sm $spacing-md;
+      border: none;
+      outline: none;
+      font-size: $font-size-medium;
+      color: $ml-dark-gray;
+
+      &::placeholder {
+        color: $ml-gray;
+      }
+    }
+
+    &-button {
+      background-color: $ml-light-gray;
+      border: none;
+      padding: $spacing-sm $spacing-md;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $ml-gray;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: color-adjust($ml-light-gray, $lightness: -5%);
+      }
+
+      &:active {
+        background-color: color-adjust($ml-light-gray, $lightness: -10%);
+      }
+    }
+  }
+}
+
+@media (max-width: $mobile) {
+  .header {
+    padding: $spacing-sm 0;
+
+    &__content {
+      gap: $spacing-sm;
+    }
+
+    &__logo {
+      &-img {
+        height: 32px;
+      }
+    }
+
+    &__search {
+      &-input {
+        font-size: $font-size-normal;
+        padding: $spacing-sm;
+      }
+
+      &-button {
+        padding: $spacing-sm;
+      }
+    }
+  }
+}

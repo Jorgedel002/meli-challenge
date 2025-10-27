@@ -1,0 +1,257 @@
+@use '../../../../styles/globals' as *;
+
+.product-detail {
+  background-color: $ml-white;
+  min-height: 600px;
+
+  &__content {
+    display: grid;
+    grid-template-columns: 680px 1fr;
+    gap: $spacing-xl;
+    padding: $spacing-lg 0;
+
+    &--skeleton {
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+  }
+
+  &__image {
+    width: 100%;
+    max-width: 680px;
+    height: 680px;
+    border-radius: 4px;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    &-skeleton {
+      width: 680px;
+      height: 680px;
+      background-color: $ml-light-gray;
+      border-radius: 4px;
+    }
+  }
+
+  &__info {
+    padding: $spacing-lg 0 ;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  &__condition {
+    font-size: $font-size-small;
+    color: $ml-gray;
+
+    &-skeleton {
+      height: 16px;
+      width: 200px;
+      background-color: $ml-light-gray;
+      border-radius: 4px;
+    }
+  }
+
+  &__title {
+    font-size: $font-size-xlarge;
+    font-weight: 600;
+    color: $ml-dark-gray;
+    margin: 0;
+    line-height: 1.2;
+
+    &-skeleton {
+      height: 32px;
+      width: 90%;
+      background-color: $ml-light-gray;
+      border-radius: 4px;
+    }
+  }
+
+  &__price {
+    font-size: 46px;
+    font-weight: 400;
+    color: $ml-dark-gray;
+    margin: $spacing-md 0;
+
+    &-skeleton {
+      height: 46px;
+      width: 250px;
+      background-color: $ml-light-gray;
+      border-radius: 4px;
+    }
+  }
+
+  &__buy-button {
+    background-color: $ml-blue;
+    color: $ml-white;
+    border: none;
+    padding: $spacing-md $spacing-xl;
+    font-size: $font-size-medium;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    max-width: 300px;
+
+    &:hover {
+        background-color: color-adjust($ml-blue, $lightness: -5%);
+      }
+
+      &:active {
+        background-color: color-adjust($ml-blue, $lightness: -10%);
+      }
+
+    &-skeleton {
+      height: 48px;
+      width: 300px;
+      background-color: $ml-light-gray;
+      border-radius: 6px;
+    }
+  }
+
+  &__description {
+    padding: $spacing-lg 0;
+    border-top: 1px solid $ml-light-gray;
+
+    &-title {
+      font-size: $font-size-xlarge;
+      font-weight: 400;
+      color: $ml-dark-gray;
+      margin: 0 0 $spacing-lg 0;
+
+      &-skeleton {
+        height: 28px;
+        width: 300px;
+        background-color: $ml-light-gray;
+        border-radius: 4px;
+        margin-bottom: $spacing-lg;
+      }
+    }
+
+    &-text {
+      font-size: $font-size-medium;
+      color: $ml-gray;
+      line-height: 1.6;
+      margin: 0;
+      max-width: 680px;
+
+      &-skeleton {
+        height: 20px;
+        width: 100%;
+        background-color: $ml-light-gray;
+        border-radius: 4px;
+        
+        &:nth-child(2) { width: 95%; }
+        &:nth-child(3) { width: 88%; }
+        &:nth-child(4) { width: 92%; }
+      }
+    }
+  }
+
+  &__error {
+    text-align: center;
+    padding: $spacing-xl 0;
+    color: $ml-gray;
+
+    h2 {
+      margin-bottom: $spacing-sm;
+      color: $ml-dark-gray;
+    }
+
+    p {
+      font-size: $font-size-medium;
+    }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: $desktop) {
+  .product-detail {
+    &__content {
+      grid-template-columns: 1fr;
+      gap: $spacing-lg;
+    }
+
+    &__image {
+      max-width: 100%;
+      height: auto;
+
+      &-skeleton {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+      }
+    }
+  }
+}
+
+@media (max-width: $tablet) {
+  .product-detail {
+    &__content {
+      padding: $spacing-md 0;
+    }
+
+    &__title {
+      font-size: $font-size-large;
+
+      &-skeleton {
+        height: 28px;
+      }
+    }
+
+    &__price {
+      font-size: 36px;
+
+      &-skeleton {
+        height: 36px;
+      }
+    }
+
+    &__buy-button {
+      max-width: 100%;
+    }
+
+    &__description {
+      &-title {
+        font-size: $font-size-large;
+      }
+    }
+  }
+}
+
+@media (max-width: $mobile) {
+  .product-detail {
+    &__content {
+      padding: $spacing-sm 0;
+      gap: $spacing-md;
+    }
+
+    &__info {
+      padding: 0 0 $spacing-md 0;
+    }
+
+    &__title {
+      font-size: $font-size-medium;
+    }
+
+    &__price {
+      font-size: 28px;
+    }
+
+    &__buy-button {
+      padding: $spacing-sm $spacing-md;
+      font-size: $font-size-normal;
+    }
+  }
+}

@@ -1,0 +1,63 @@
+@use '../../../../styles/globals' as *;
+
+.home {
+  min-height: 100vh;
+  background: linear-gradient(135deg, $ml-yellow 0%, color-adjust($ml-yellow, $lightness: 10%) 100%);
+
+  &__main {
+    padding: $spacing-xl 0;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  &__title {
+    font-size: $font-size-xxlarge;
+    font-weight: 600;
+    color: $ml-dark-gray;
+    margin: 0 0 $spacing-md 0;
+    line-height: 1.2;
+  }
+
+  &__subtitle {
+    font-size: $font-size-large;
+    color: $ml-gray;
+    margin: 0;
+    font-weight: 400;
+  }
+}
+
+@media (max-width: $tablet) {
+  .home {
+    &__title {
+      font-size: $font-size-xlarge;
+    }
+
+    &__subtitle {
+      font-size: $font-size-medium;
+    }
+  }
+}
+
+@media (max-width: $mobile) {
+  .home {
+    &__main {
+      padding: $spacing-lg 0;
+    }
+
+    &__title {
+      font-size: $font-size-large;
+    }
+
+    &__subtitle {
+      font-size: $font-size-normal;
+    }
+  }
+}
